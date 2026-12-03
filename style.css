@@ -485,10 +485,16 @@ ol.comment-list {
   padding-left: 0;
 }
 .comment-author.vcard{
-  display: flex;
+  display: inline-flex;
   flex-direction: row;
   align-items: center;
   margin-bottom: 0.25lh;
+  background: var(--body);
+  border-radius: 50vh;
+  padding: 2px 10px 2px 2px;
+}
+.comment-author.vcard .says{
+  display: none;
 }
 .comment-author.vcard > *{
   margin-right: 4px;
@@ -1067,6 +1073,8 @@ body #respond .comment-form-fields div.comment-form-input input {
   --body: #fefefe;
   --text: var(--night);
   --headings: var(--deep);
+  --grey: #777;
+  --grey-medium: #999;
   /* fonts */
   /* STADIO NOW AND FUTURA PT REQUIRE ADOBE FONTS SUBSCRIPTION */
   /* See import in header.php */
@@ -1394,6 +1402,30 @@ header a {
 .qc-location-type-for-post:focus{
   text-decoration: underline;
 }
+.qc-comment-link-for-post{
+  display: inline-block;
+  background: var(--dark);
+  color: var(--body);
+  padding: 3px 10px;
+  text-transform: uppercase;
+  font-family: var(--font-condensed);
+  line-height: 1;
+  border-radius: 50vh;
+  text-shadow: none;
+}
+#hero-inner .qc-comment-link-for-post{
+  margin-top: 0.5lh;
+  text-shadow: none;
+  color: var(--dark);
+  background: rgb(var(--yellow));
+}
+.qc-comment-link-for-post:hover,
+.qc-comment-link-for-post:focus,
+.qc-comment-link-for-post:active{
+  color: var(--body);
+  background: var(--deep);
+}
+
 .terms-menu a[aria-current] {
   color: var(--dark);
   background: var(--light);
@@ -2212,16 +2244,49 @@ a#menu{
   color: var(--dark);
   text-decoration: underline;
 }
+ol.comment-list article .comment-metadata{
+  border-bottom: 1px solid var(--grey-medium);
+}
+ol.comment-list article .reply{
+  margin-top: 0.5lh;
+}
+ol.comment-list article a.comment-reply-link{
+  background: var(--body);
+  padding: 0px 10px;
+}
+ol.comment-list article a.comment-reply-link:hover,
+ol.comment-list article a.comment-reply-link:focus,
+ol.comment-list article a.comment-reply-link:active{
+  background: var(--night);
+  color: var(--body);
+}
 #cancel-comment-reply-link {
   display: block;
   color: var(--bright);
 }
 .comment-content p {
   margin-bottom: 0;
+  line-height: 1.5;
+  font-size: 1.1rem;
+  margin-top: 0.15lh;
+}
+ol.comment-list article {
+  background: linear-gradient(transparent 0 70px, #f2f2f2), var(--dots);
+  padding: 1em;
+  margin-bottom: 1lh;
+  border-radius: 1em 1em 1em 0;
+}
+ol.comment-list article a{
+  color: var(--night);
 }
 .comment-author img {
   border-radius: 50%;
   display: block;
+}
+.comments-title, 
+#reply-title {
+  font-family: var(--font-body);
+  border-bottom: 1px solid var(--light);
 }
 .archive-description {
   display: flex;

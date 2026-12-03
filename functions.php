@@ -158,6 +158,11 @@ function qc_term_blocks($postId=null,$containerId='type-blocks-container-home', 
 	$html .= '</div>';
 	return $html;
 }
+// comments count/link on home and archive pages
+function qc_comment_pill(){
+	if(get_comments_number() < 1) return null;
+	return '<a class="qc-comment-link-for-post" href="'.get_comments_link().'">'.get_comments_number_text().'</a>';
+}
 // location post for home and archive pages
 function qc_post_location_item($html=null){
 	$html .= '<article class="post-location-item">';
@@ -165,7 +170,7 @@ function qc_post_location_item($html=null){
 		$html .= '<header class="entry-header">';
 			$html .= '<div class="entry-header-inner">';
 				$html .= '<h3><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">'.get_the_title().'</a></h3>';
-				$html .= '<div class="meta">'.qc_get_post_term(get_the_ID()).'</div>';
+				$html .= '<div class="meta">'.qc_get_post_term(get_the_ID()).qc_comment_pill().'</div>';
 			$html .= '</div>';
 		$html .= '</header>';
 	$html .= '</article>';

@@ -24,6 +24,7 @@
 		<p>
 			<?php qc_underscores_posted_by();?><?php echo qc_get_post_term(get_the_ID(),true) ? ' in '.qc_get_post_term(get_the_ID()) : null;?>
 		</p>
+		<?php echo qc_comment_pill();?>
 	</div>
 </header>
 	<div class="entry-content">
